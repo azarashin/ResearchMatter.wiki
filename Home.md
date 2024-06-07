@@ -48,4 +48,7 @@ public:
 
 ```
 
+![image](https://github.com/azarashin/ResearchMatter/assets/5141615/57dfc846-06bf-4802-9c9f-266549e82975)
+
+
 CHIPDeviceManagerCallbacks の継承クラスをチップごとに定義して、その中でPostAttributeChangeCallback を定義してる？
