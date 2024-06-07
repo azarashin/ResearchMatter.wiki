@@ -30,6 +30,7 @@ ESP32 の場合の呼び出し元はここ？
 
 元のクラスはこうなってる。
 
+examples/platform/esp32/common/ChipDeviceManager.h
 ```cpp
 class DLL_EXPORT CHIPDeviceManagerCallbacks
 {
@@ -63,8 +64,7 @@ public:
 
 ```
 
-![image](https://github.com/azarashin/ResearchMatter/assets/5141615/57dfc846-06bf-4802-9c9f-266549e82975)
-
+![image](https://github.com/azarashin/ResearchMatter/assets/5141615/d03316d5-ff4d-4bca-88f4-9a9f09a9bc7e)
 
 CHIPDeviceManagerCallbacks の継承クラスをチップごとに定義して、その中でPostAttributeChangeCallback を定義してる？
 ESP32 の場合は下記のようにAppDeviceCallbacks が定義されている。
@@ -93,7 +93,7 @@ extern "C" void app_main()
 ```
 
 
-examples/all-clusters-app/exp32/main/include/DeviceCallbacks.h
+examples/all-clusters-app/esp32/main/include/DeviceCallbacks.h
 ```cpp
 class AppDeviceCallbacks : public CommonDeviceCallbacks
 {
@@ -114,15 +114,31 @@ private:
 
 ```
 
-examples/platform/beken/common/CommonDeviceCallback.h
+examples/platform/esp32/common/CommonDeviceCallback.h
 ```cpp
 class CommonDeviceCallbacks : public chip::DeviceManager::CHIPDeviceManagerCallbacks
 {
 public:
-    void DeviceEventCallback(const chip::DeviceLayer::ChipDeviceEvent * event, intptr_t arg) override;
+    virtual void DeviceEventCallback(const chip::DeviceLayer::ChipDeviceEvent * event, intptr_t arg);
 
 private:
     void OnInternetConnectivityChange(const chip::DeviceLayer::ChipDeviceEvent * event);
+};
+
+class DeviceCallbacksDelegate
+{
+public:
+    static DeviceCallbacksDelegate & Instance()
+    {
+        static DeviceCallbacksDelegate instance;
+        return instance;
+    }
+    virtual void OnIPv4ConnectivityEstablished() {}
+    virtual void OnIPv4ConnectivityLost() {}
+    virtual void OnDnssdInitialized() {}
+    DeviceCallbacksDelegate * mDelegate = nullptr;
+    void SetAppDelegate(DeviceCallbacksDelegate * delegate) { mDelegate = delegate; }
+    DeviceCallbacksDelegate * GetAppDelegate() { return mDelegate; }
 };
 
 
