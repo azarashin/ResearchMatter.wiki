@@ -8,3 +8,44 @@ src/app/docs/README.md にZCL に関する記述有り。
 PostAttributeChangeCallback を呼び出しているのは.../ameba/main/CHIPDeviceManager.cpp である。このファイルは何のためのもの？
 
 ![image](https://github.com/azarashin/ResearchMatter/assets/5141615/21447d60-6bbc-4864-a560-5124b856b50f)
+
+ESP32 の場合の呼び出し元はここ？
+
+![image](https://github.com/azarashin/ResearchMatter/assets/5141615/1f04ac84-9e1f-473f-9ac6-95fc7dbd5330)
+
+元のクラスはこうなってる。
+
+```cpp
+class DLL_EXPORT CHIPDeviceManagerCallbacks
+{
+public:
+    /**
+     * @brief
+     *   Called when CHIP Device events (PublicEventTypes) are triggered.
+     *
+     * @param event   ChipDeviceEvent that occurred
+     * @param arg     arguments specific to the event, if any
+     */
+    virtual void DeviceEventCallback(const chip::DeviceLayer::ChipDeviceEvent * event, intptr_t arg);
+
+    /**
+     * @brief
+     *   Called after an attribute has been changed
+     *
+     * @param endpoint           endpoint id
+     * @param clusterID          cluster id
+     * @param attributeId        attribute id that was changed
+     * @param manufacturerCode   manufacturer code
+     * @param type               attribute type
+     * @param size               size of the attribute
+     * @param value              pointer to the new value
+     */
+    virtual void PostAttributeChangeCallback(chip::EndpointId endpoint, chip::ClusterId clusterId, chip::AttributeId attributeId,
+                                             uint8_t type, uint16_t size, uint8_t * value)
+    {}
+    virtual ~CHIPDeviceManagerCallbacks() {}
+};
+
+```
+
+CHIPDeviceManagerCallbacks の継承クラスをチップごとに定義して、その中でPostAttributeChangeCallback を定義してる？
