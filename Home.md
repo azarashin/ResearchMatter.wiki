@@ -6,6 +6,18 @@ src/app/docs/README.md にZCL に関する記述有り。
 なお、これはコマンドが送られた時に呼び出されるのではなく、属性が更新された時に呼び出されるもの。
 PostAttributeChangeCallback の引数にAttributeId があるので、これを参照して属性値の更新をチェックする。
 
+PostAttributeChangeCallback を含むクラスCHIPDeviceManagerCallbacks のインスタンスはCHIPDeviceManager クラスのInit メソッドで渡す。
+
+```cpp
+    static CHIPDeviceManager & GetInstance()
+    {
+        static CHIPDeviceManager instance;
+        return instance;
+    }
+```
+
+とあるので、CHIPDeviceManager::GetInstance() でCHIPDeviceManager クラスのインスタンスを参照してInit を呼び出し、コールバック先を登録する。
+
 ![image](https://github.com/azarashin/ResearchMatter/assets/5141615/800d27b8-cbb0-4ce0-a594-cfe5e6ab79e7)
 
 PostAttributeChangeCallback を呼び出しているのは.../ameba/main/CHIPDeviceManager.cpp である。このファイルは何のためのもの？
