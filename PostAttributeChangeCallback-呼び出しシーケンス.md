@@ -12,9 +12,15 @@ activate "main.cpp"
   deactivate "main.cpp"
 
 "attribute-table.cpp" --> ChipDeviceManager : MatterPostAttributeChangeCallback
-ChipDeviceManager --> CHIPDeviceManager : GetInstance
-return instance of CHIPDeviceManagerCallbacks
-ChipDeviceManager --> CHIPDeviceManagerCallbacks: PostAttributeChangeCallback
+activate ChipDeviceManager
+  ChipDeviceManager --> CHIPDeviceManager : GetInstance
+  activate CHIPDeviceManager 
+    deactivate CHIPDeviceManager 
+  return instance of CHIPDeviceManagerCallbacks
+  ChipDeviceManager --> CHIPDeviceManagerCallbacks: PostAttributeChangeCallback
+  activate CHIPDeviceManagerCallbacks
+    deactivate CHIPDeviceManagerCallbacks
+  deactivate ChipDeviceManager
 
 @enduml
 
