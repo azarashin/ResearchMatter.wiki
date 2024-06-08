@@ -2,14 +2,14 @@
 @startuml
 
 -> "main.cpp" : app_main
-activate app_main
+activate "main.cpp"
   "main.cpp" --> CHIPDeviceManager : GetInstance
   activate CHIPDeviceManager
     deactivate CHIPDeviceManager
   "main.cpp" --> CHIPDeviceManager : Init(instance of AppDeviceCallbacks)
   activate CHIPDeviceManager
     deactivate CHIPDeviceManager
-  deactivate app_main
+  deactivate "main.cpp"
 
 "attribute-table.cpp" --> ChipDeviceManager : MatterPostAttributeChangeCallback
 ChipDeviceManager --> CHIPDeviceManager : GetInstance
