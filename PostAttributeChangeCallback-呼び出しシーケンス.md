@@ -7,7 +7,7 @@
 
 "attribute-table.cpp" --> ChipDeviceManager : MatterPostAttributeChangeCallback
 ChipDeviceManager --> CHIPDeviceManager : GetInstance
-ChipDeviceManager <.. CHIPDeviceManager : return instance of CHIPDeviceManagerCallbacks
+return instance of CHIPDeviceManagerCallbacks
 ChipDeviceManager --> CHIPDeviceManagerCallbacks: PostAttributeChangeCallback
 
 @enduml
