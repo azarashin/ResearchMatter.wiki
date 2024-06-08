@@ -35,6 +35,23 @@ activate ChipDeviceManager
 | ChipDeviceManager | examples/platform/esp32/common/CHIPDeviceManager.h |
 | ChipDeviceManagerCallbacks | examples/platform/esp32/common/CHIPDeviceManager.h |
 
-| function | header | source |
+| function | header | source | stub |
 | -- | -- | -- |
-| MatterPostAttributeChangeCallback | /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp |
+| emberAfAttributeReadAccessCallback| /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
+| emberAfAttributeWriteAccessCallback| /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
+| emberAfExternalAttributeReadCallback| /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
+| emberAfExternalAttributeWriteCallback| /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
+| MatterPreAttributeChangeCallback| /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
+| MatterPostAttributeChangeCallback | /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
+
+
+emberAfAttributeReadAccessCallback
+
+emberAfAttributeWriteAccessCallback
+emberAfExternalAttributeReadCallback
+
+
+emberAfExternalAttributeWriteCallback
+
+MatterPreAttributeChangeCallback
+MatterPostAttributeChangeCallback
