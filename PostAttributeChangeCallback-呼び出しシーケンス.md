@@ -34,3 +34,7 @@ activate ChipDeviceManager
 | CommonDeviceCallbacks | examples/platform/esp32/common/CommonDeviceCallback.h |
 | ChipDeviceManager | examples/platform/esp32/common/CHIPDeviceManager.h |
 | ChipDeviceManagerCallbacks | examples/platform/esp32/common/CHIPDeviceManager.h |
+
+| function | header | source |
+| -- | -- | -- |
+| MatterPostAttributeChangeCallback | /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp |
