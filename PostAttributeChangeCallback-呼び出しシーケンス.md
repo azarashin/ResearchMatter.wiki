@@ -36,7 +36,7 @@ activate ChipDeviceManager
 | ChipDeviceManagerCallbacks | examples/platform/esp32/common/CHIPDeviceManager.h |
 
 | function | header | source | stub |
-| -- | -- | -- |
+| -- | -- | -- | -- |
 | emberAfAttributeReadAccessCallback| /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
 | emberAfAttributeWriteAccessCallback| /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
 | emberAfExternalAttributeReadCallback| /src/app/util/generic-callbacks.h | examples/platform/esp32/common/CHIPDeviceManager.cpp | src/app/util/generic-callback_stubs.cpp |
