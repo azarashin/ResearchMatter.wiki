@@ -15,8 +15,8 @@ activate "main.cpp"
 activate ChipDeviceManager
   ChipDeviceManager --> CHIPDeviceManager : GetInstance
   activate CHIPDeviceManager 
+    return instance of CHIPDeviceManagerCallbacks
     deactivate CHIPDeviceManager 
-  return instance of CHIPDeviceManagerCallbacks
   ChipDeviceManager --> CHIPDeviceManagerCallbacks: PostAttributeChangeCallback
   activate CHIPDeviceManagerCallbacks
     deactivate CHIPDeviceManagerCallbacks
