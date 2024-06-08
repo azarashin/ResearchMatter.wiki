@@ -20,17 +20,32 @@ PostAttributeChangeCallback を含むクラスCHIPDeviceManagerCallbacks のイ�
 
 ![image](https://github.com/azarashin/ResearchMatter/assets/5141615/800d27b8-cbb0-4ce0-a594-cfe5e6ab79e7)
 
-PostAttributeChangeCallback を呼び出しているのは.../ameba/main/CHIPDeviceManager.cpp である。このファイルは何のためのもの？
+PostAttributeChangeCallback を呼び出しているのは, ESP32 の場合の呼び出し元はここ(MatterPostAttributeChangeCallback)。
 
-![image](https://github.com/azarashin/ResearchMatter/assets/5141615/21447d60-6bbc-4864-a560-5124b856b50f)
+examples/platform/esp32/common/ChipDeviceManager.h:
+```cpp
+void MatterPostAttributeChangeCallback(const chip::app::ConcreteAttributePath & path, uint8_t type, uint16_t size, uint8_t * value)
+{
+    TaskHandle_t task = xTaskGetCurrentTaskHandle();
+    const char * name = pcTaskGetName(task);
+    if (strcmp(name, "CHIP"))
+    {
+        ESP_LOGE("all-clusters-app", "Attribute changed on non-Matter task '%s'\n", name);
+    }
 
-ESP32 の場合の呼び出し元はここ？
+    chip::DeviceManager::CHIPDeviceManagerCallbacks * cb =
+        chip::DeviceManager::CHIPDeviceManager::GetInstance().GetCHIPDeviceManagerCallbacks();
+    if (cb != nullptr)
+    {
+        cb->PostAttributeChangeCallback(path.mEndpointId, path.mClusterId, path.mAttributeId, type, size, value);
+    }
+}
 
-![image](https://github.com/azarashin/ResearchMatter/assets/5141615/1f04ac84-9e1f-473f-9ac6-95fc7dbd5330)
+```
 
 元のクラスはこうなってる。
 
-examples/platform/esp32/common/ChipDeviceManager.h
+examples/platform/esp32/common/ChipDeviceManager.h:
 ```cpp
 class DLL_EXPORT CHIPDeviceManagerCallbacks
 {
@@ -64,9 +79,8 @@ public:
 
 ```
 
-![image](https://github.com/azarashin/ResearchMatter/assets/5141615/d03316d5-ff4d-4bca-88f4-9a9f09a9bc7e)
 
-CHIPDeviceManagerCallbacks の継承クラスをチップごとに定義して、その中でPostAttributeChangeCallback を定義してる？
+CHIPDeviceManagerCallbacks の継承クラスをチップごとに定義して、その中でPostAttributeChangeCallback を定義してる.
 ESP32 の場合は下記のようにAppDeviceCallbacks が定義されている。
 
 
@@ -92,6 +106,7 @@ extern "C" void app_main()
 
 ```
 
+AppDeviceCallbacks の定義場所は下記。
 
 examples/all-clusters-app/esp32/main/include/DeviceCallbacks.h
 ```cpp
@@ -141,5 +156,29 @@ public:
     DeviceCallbacksDelegate * GetAppDelegate() { return mDelegate; }
 };
 
+
+```
+
+
+```cpp
+
+Status emAfWriteAttribute(EndpointId endpoint, ClusterId cluster, AttributeId attributeID, uint8_t * data,
+                          EmberAfAttributeType dataType, bool overrideReadOnlyAndDataType)
+{
+
+...
+
+    MatterReportingAttributeChangeCallback(endpoint, cluster, attributeID);
+
+    // Post write attribute callback for all attributes changes, regardless
+    // of cluster.
+    MatterPostAttributeChangeCallback(attributePath, dataType, emberAfAttributeSize(metadata), data);
+
+    // Post-write attribute callback specific
+    // to the cluster that the attribute lives in.
+    emAfClusterAttributeChangedCallback(attributePath);
+
+    return Status::Success;
+}
 
 ```
