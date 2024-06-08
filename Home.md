@@ -182,3 +182,65 @@ Status emAfWriteAttribute(EndpointId endpoint, ClusterId cluster, AttributeId at
 }
 
 ```
+
+# コマンド受理の仕組み
+
+下記っぽい。
+
+src/app/util/MatterCallbacks.h
+
+```cpp
+class DataModelCallbacks
+{
+public:
+    enum class OperationType
+    {
+        Read,
+        Write
+    };
+
+    enum class OperationOrder
+    {
+        Pre,
+        Post
+    };
+
+    virtual ~DataModelCallbacks() = default;
+
+    /// This callback is called on attribute operations:
+    /// - for reads and writes
+    /// - both before and after attribute read/writes
+    ///
+    /// NOTE: PostRead is only called on read success.
+    virtual void AttributeOperation(OperationType operation, OperationOrder order, const chip::app::ConcreteAttributePath & path) {}
+
+    /// This callback is called once for every command dispatch, before the dispatch is actually
+    /// done towards the receiver.
+    ///
+    /// This method is called once for every CommandDataIB (i.e. it may be called several times
+    /// in the case of batch invoke, where a single `InvokeRequestMessage` may contain several
+    /// CommandDataIB entries).
+    ///
+    /// Returning an error here will prevent the command to be dispatched further
+    virtual CHIP_ERROR PreCommandReceived(const chip::app::ConcreteCommandPath & commandPath,
+                                          const chip::Access::SubjectDescriptor & subjectDescriptor)
+    {
+        return CHIP_NO_ERROR;
+    }
+
+    /// This callback is called once for every command dispatch, after the dispatch is actually
+    /// done towards the receiver.
+    ///
+    /// This method is called once for every CommandDataIB (i.e. it may be called several times
+    /// in the case of batch invoke, where a single `InvokeRequestMessage` may contain several
+    /// CommandDataIB entries).
+    virtual void PostCommandReceived(const chip::app::ConcreteCommandPath & commandPath,
+                                     const chip::Access::SubjectDescriptor & subjectDescriptor)
+    {}
+
+    static DataModelCallbacks * GetInstance();
+    static DataModelCallbacks * SetInstance(DataModelCallbacks * newInstance);
+};
+
+```
+
