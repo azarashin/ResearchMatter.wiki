@@ -3,21 +3,21 @@
 
 -> "main.cpp" : app_main
 activate "main.cpp"
-  "main.cpp" --> CHIPDeviceManager : GetInstance
+  "main.cpp" -> CHIPDeviceManager : GetInstance
   activate CHIPDeviceManager
     deactivate CHIPDeviceManager
-  "main.cpp" --> CHIPDeviceManager : Init(instance of AppDeviceCallbacks)
+  "main.cpp" -> CHIPDeviceManager : Init(instance of AppDeviceCallbacks)
   activate CHIPDeviceManager
     deactivate CHIPDeviceManager
   deactivate "main.cpp"
 
-"attribute-table.cpp" --> ChipDeviceManager : MatterPostAttributeChangeCallback
+"attribute-table.cpp" -> ChipDeviceManager : MatterPostAttributeChangeCallback
 activate ChipDeviceManager
-  ChipDeviceManager --> CHIPDeviceManager : GetInstance
+  ChipDeviceManager -> CHIPDeviceManager : GetInstance
   activate CHIPDeviceManager 
     return instance of CHIPDeviceManagerCallbacks
     deactivate CHIPDeviceManager 
-  ChipDeviceManager --> CHIPDeviceManagerCallbacks: PostAttributeChangeCallback
+  ChipDeviceManager -> CHIPDeviceManagerCallbacks: PostAttributeChangeCallback
   activate CHIPDeviceManagerCallbacks
     deactivate CHIPDeviceManagerCallbacks
   deactivate ChipDeviceManager
@@ -31,25 +31,11 @@ activate ChipDeviceManager
 
 -> "main.cpp" : app_main
 activate "main.cpp"
-  
-  "main.cpp" --> DataModelCallbacks: SetInstance
-  activate CHIPDeviceManager
-    deactivate CHIPDeviceManager
-  "main.cpp" --> CHIPDeviceManager : Init(instance of AppDeviceCallbacks)
-  activate CHIPDeviceManager
-    deactivate CHIPDeviceManager
+  "main.cpp" -> DataModelCallbacks: (create)
+  "main.cpp" -> DataModelCallbacks: SetInstance
+  activate DataModelCallbacks
+    deactivate DataModelCallbacks
   deactivate "main.cpp"
-
-"attribute-table.cpp" --> ChipDeviceManager : MatterPostAttributeChangeCallback
-activate ChipDeviceManager
-  ChipDeviceManager --> CHIPDeviceManager : GetInstance
-  activate CHIPDeviceManager 
-    return instance of CHIPDeviceManagerCallbacks
-    deactivate CHIPDeviceManager 
-  ChipDeviceManager --> CHIPDeviceManagerCallbacks: PostAttributeChangeCallback
-  activate CHIPDeviceManagerCallbacks
-    deactivate CHIPDeviceManagerCallbacks
-  deactivate ChipDeviceManager
 
 @enduml
 
